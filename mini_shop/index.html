@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng Online Hoàn Chỉnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cửa hàng Online</h1>
+        <div id="cart" onclick="toggleCart()">
+            Giỏ hàng: <span id="cart-count">0</span> sản phẩm | Tổng: <span id="cart-total">0</span>₫
+        </div>
+    </header>
+
+    <main>
+        <div class="filters">
+            <input type="text" id="search" placeholder="Tìm kiếm sản phẩm..." oninput="filterProducts()">
+            <input type="number" id="min-price" placeholder="Giá từ..." oninput="filterProducts()">
+            <input type="number" id="max-price" placeholder="Đến..." oninput="filterProducts()">
+            <select id="sort" onchange="sortProducts()">
+                <option value="">Sắp xếp theo</option>
+                <option value="asc">Giá: thấp → cao</option>
+                <option value="desc">Giá: cao → thấp</option>
+            </select>
+        </div>
+
+        <div class="products" id="products"></div>
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <!-- Popup giỏ hàng -->
+    <div id="cart-popup" class="cart-popup">
+        <div class="cart-content">
+            <h2>Giỏ hàng</h2>
+            <div id="cart-items"></div>
+            <p>Tổng: <span id="cart-total-popup">0</span>₫</p>
+            <button onclick="closeCart()">Đóng</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
